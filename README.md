@@ -33,3 +33,4 @@ dotnet run
 | GET | `/api/cases` | 全部個案 JSON |
 | GET | `/api/cases/{id}` | 單一個案 JSON，查無回傳 404 |
 | POST | `/api/cases` | 新增個案（JSON：applicantName、serviceType），成功回傳 201，空白回傳 400 |
+| PUT | `/api/cases/{id}` | 更新個案（JSON：applicantName、serviceType、status），狀態僅限待審核／審核中／已核准／已駁回 |
