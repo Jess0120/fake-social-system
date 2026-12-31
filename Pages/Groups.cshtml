@@ -1,0 +1,65 @@
+@page
+@model GroupsModel
+@{
+    ViewData["Title"] = "團體管理";
+}
+<div class="form-card">
+    <h1>團體管理</h1>
+    <form method="post">
+        @if (Model.Error != null)
+        {
+            <div class="alert alert-danger">@Model.Error</div>
+        }
+        <div class="mb-3">
+            <label class="form-label">團體名稱</label>
+            <input asp-for="NewGroup.Name" class="form-control" placeholder="例如：假社區發展協會" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">負責人</label>
+            <input asp-for="NewGroup.Leader" class="form-control" placeholder="例如：假理事長" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">所在地</label>
+            <input asp-for="NewGroup.District" class="form-control" placeholder="例如：桃園區" />
+        </div>
+        <button type="submit" class="btn btn-primary">新增團體</button>
+    </form>
+</div>
+
+<table class="table table-striped table-hover mt-4">
+    <thead>
+        <tr>
+            <th>編號</th>
+            <th>團體名稱</th>
+            <th>負責人</th>
+            <th>人數</th>
+            <th>所在地</th>
+            <th>時間</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model.Groups)
+        {
+            <tr>
+                <td>@g.Id</td>
+                <td>@g.Name</td>
+                <td>@g.Leader</td>
+                <td>@g.MemberCount</td>
+                <td>@g.District</td>
+                <td>@g.CreatedAt</td>
+                <a asp-page="/GroupMembers" asp-route-id="@g.Id" class="btn btn-sm btn-outline-primary">成員</a>
+                <td>
+                    <a asp-page="/GroupMembers" asp-route-id="@g.Id" class="btn btn-sm btn-outline-primary">成員</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <form method="post" asp-page-handler="Delete" class="d-inline" onsubmit="return confirm('確定刪除這個團體？');">
+                            <input type="hidden" name="id" value="@g.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">刪除</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

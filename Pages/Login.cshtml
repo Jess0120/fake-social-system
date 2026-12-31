@@ -1,0 +1,29 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "登入";
+}
+
+<div class="hero" style="margin-bottom: 24px;">
+    <div class="seal">社政</div>
+    <h1>偽社政系統</h1>
+    <p>請登入</p>
+</div>
+<div class="form-card">
+    @if (Model.Error != null)
+    {
+        <div class="alert alert-danger">@Model.Error</div>
+    }
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">帳號</label>
+            <input asp-for="Username" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">密碼</label>
+            <input asp-for="Password" type="password" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">登入</button>
+    </form>
+    <p class="text-muted mt-3 text-center">練習帳號 admin，密碼 1234</p>
+</div>

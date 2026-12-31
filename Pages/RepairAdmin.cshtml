@@ -1,0 +1,79 @@
+@page
+@model RepairAdminModel
+@{
+    ViewData["Title"] = "報修管理";
+}
+<h1>報修管理（工程師）</h1>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>編號</th>
+            <th>事項</th>
+            <th>報修人</th>
+            <th>地點</th>
+            <th>所在地</th>
+            <th>聯絡人</th>
+            <th>電話</th>
+            <th>狀態</th>
+            <th>優先級</th>
+            <th>派工</th>
+            <th>時間</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model.Repairs)
+        {
+            var canComment = FakeSocialWebClean.Models.CaseRepository.CanCommentRepair(r, User.Identity!.Name ?? "", User.IsInRole("Admin"));
+            var comments = Model.CommentsByRepair.TryGetValue(r.Id, out var list) ? list : new List<FakeSocialWebClean.Models.RepairComment>();
+            <tr>
+                <td>@r.Id</td>
+                <td>@r.Title</td>
+                <td>@(string.IsNullOrEmpty(r.CreatedBy) ? "舊單未記錄" : r.CreatedBy)</td>
+                <td>@r.Location</td>
+                <td>@r.District</td>
+                <td>@r.ContactName</td>
+                <td>@r.Phone</td>
+                <td><span class="badge bg-secondary">@r.Status</span></td>
+                <td><span class="badge @(r.Priority == "高" ? "bg-danger" : r.Priority == "中" ? "bg-warning text-dark" : "bg-secondary")">@r.Priority</span></td>
+                <td>
+                    <form method="post" asp-page-handler="Assign" class="d-flex gap-1">
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <select name="engineer" class="form-select form-select-sm w-auto">
+                            <option value="">未指派</option>
+                            @foreach (var engineer in Model.Engineers)
+                            {
+                                <option value="@engineer" selected="@(r.AssignedTo == engineer)">@engineer</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-success">派工</button>
+                    </form>
+                </td>
+                <td>@r.CreatedAt</td>
+                <td>
+                    <form method="post" asp-page-handler="Status" class="d-inline">
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <select name="status" class="form-select form-select-sm d-inline w-auto">
+                            <option selected="@(r.Status == "待處理")">待處理</option>
+                            <option selected="@(r.Status == "處理中")">處理中</option>
+                            <option selected="@(r.Status == "已結案")">已結案</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-primary">更新</button>
+                    </form>
+                    <form method="post" asp-page-handler="Delete" class="d-inline" onsubmit="return confirm('確定刪除這筆報修？');">
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">刪除</button>
+                    </form>
+                </td>
+            </tr>
+            @if (canComment)
+            {
+                <tr>
+                    <td colspan="11">
+                        <partial name="_RepairComments" model="(r, comments, canComment)" />
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

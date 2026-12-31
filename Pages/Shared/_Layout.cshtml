@@ -1,0 +1,138 @@
+@using FakeSocialWebClean.Models
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - 偽社政系統</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom box-shadow mb-3">
+            <div class="container">
+                @if (User.IsInRole("Engineer"))
+                {
+                    <a class="navbar-brand" asp-area="" asp-page="/MyRepairs">偽社政系統<span class="brand-seal">社政</span></a>
+                }
+                else
+                {
+                    <a class="navbar-brand" asp-area="" asp-page="/Index">偽社政系統<span class="brand-seal">社政</span></a>
+                }
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        @if (!User.IsInRole("Engineer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Index">個案列表</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Create">新增個案</a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Repairs">線上報修
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    var unreadCount = CaseRepository.CountUnreadComments(User.Identity!.Name!,
+                                                        User.IsInRole("Admin"));
+                                    if (unreadCount > 0)
+                                    {
+                                        <span
+                                        style="background:#dc3545;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;font-weight:bold;">@unreadCount</span>
+                                    }
+                                }
+                            </a>
+                        </li>
+                        @if (!User.IsInRole("Engineer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Groups">團體管理</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/RepairAdmin">報修管理</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/System">系統管理</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Users">帳號管理</a>
+                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-page="/AuditLog">稽核紀錄</a>
+                                </li>
+                            }
+                        }
+                        @if (User.IsInRole("Engineer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/MyRepairs">我的報修單</a>
+                            </li>
+                        }
+                    </ul>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="nav-link text-dark" asp-page="/ChangePassword">變更密碼</a>
+                        <form method="post" asp-page="/Logout" class="d-flex align-items-center">
+                            <span class="navbar-text me-2">@User.Identity.Name</span>
+                            <button type="submit" class="btn btn-outline-light btn-sm">登出</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            偽社政系統（練習版）・全部使用假資料
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <div id="toast"
+         style="position:fixed;right:24px;bottom:24px;background:#262422;color:#f5f0e6;padding:14px 20px;border-left:4px solid #b03a2e;border-radius:4px;opacity:0;transform:translateY(12px);transition:all .35s ease;z-index:9999;pointer-events:none;">
+    </div>
+    <script>
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.opacity = '1';
+            t.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                t.style.opacity = '0';
+                t.style.transform = 'translateY(12px)';
+            }, 2600);
+        }
+    </script>
+    @if (TempData["Toast"] != null)
+    {
+        <script>showToast(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Toast"])));</script>
+    }
+</body>
+
+</html>

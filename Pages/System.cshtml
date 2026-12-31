@@ -1,0 +1,43 @@
+@page
+@model SystemModel
+@{
+    ViewData["Title"] = "系統管理";
+}
+<h1>系統管理</h1>
+<div class="row mb-3 stats-row">
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5 class="card-title">個案總數</h5>
+            <p class="display-6">@Model.CaseCount</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5 class="card-title">報修總數</h5>
+            <p class="display-6">@Model.RepairCount</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5 class="card-title">待處理報修</h5>
+            <p class="display-6">@Model.PendingRepairs</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center"><div class="card-body">
+            <h5 class="card-title">團體總數</h5>
+            <p class="display-6">@Model.GroupCount</p>
+        </div></div>
+    </div>
+</div>
+
+<div class="form-card">
+    <h5>使用者與角色</h5>
+    <table class="table">
+        <thead><tr><th>帳號</th><th>角色</th><th>權限</th></tr></thead>
+        <tbody>
+            <tr><td>admin</td><td>Admin</td><td>全部，含報修管理、操作紀錄、系統管理</td></tr>
+            <tr><td>user</td><td>User</td><td>個案、報修送出、團體</td></tr>
+        </tbody>
+    </table>
+</div>

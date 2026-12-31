@@ -1,0 +1,60 @@
+@page
+@model MyRepairsModel
+@{
+    ViewData["Title"] = "我的報修單";
+}
+<h1>我的報修單</h1>
+<p class="text-muted">只顯示派給你的單子。聯絡資訊只有工程師看得到。</p>
+
+@if (Model.Repairs.Count == 0)
+{
+    <div class="alert alert-info">目前沒有派給你的報修單。</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr><th>編號</th><th>事項</th><th>地點</th><th>所在地</th><th>聯絡人</th><th>電話</th><th>狀態</th><th>優先級</th><th>時間</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Repairs)
+            {
+                var canComment = FakeSocialWebClean.Models.CaseRepository.CanCommentRepair(r, User.Identity!.Name ?? "", User.IsInRole("Admin"));
+                var comments = Model.CommentsByRepair.TryGetValue(r.Id, out var list) ? list : new List<FakeSocialWebClean.Models.RepairComment>();
+                <tr>
+                    <td>@r.Id</td>
+                    <td>@r.Title</td>
+                    <td>@r.Location</td>
+                    <td>@r.District</td>
+                    <td>@r.ContactName</td>
+                    <td>@r.Phone</td>
+                    <td><span class="badge bg-secondary">@r.Status</span></td>
+                    <td><span class="badge @(r.Priority == "高" ? "bg-danger" : r.Priority == "中" ? "bg-warning text-dark" : "bg-secondary")">@r.Priority</span></td>
+                    <td>@r.CreatedAt</td>
+                    <td>
+                        @if (r.Status != "已結案")
+                        {
+                            <form method="post" asp-page-handler="Close" class="d-inline"
+                                  onsubmit="return confirm('確定結案這筆報修？');">
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button type="submit" class="btn btn-sm btn-success">結案</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">已完成</span>
+                        }
+                    </td>
+                </tr>
+                @if (canComment)
+                {
+                    <tr>
+                        <td colspan="10">
+                            <partial name="_RepairComments" model="(r, comments, canComment)" />
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+}

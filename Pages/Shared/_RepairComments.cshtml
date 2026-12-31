@@ -1,0 +1,31 @@
+@model (FakeSocialWebClean.Models.RepairRecord Repair, List<FakeSocialWebClean.Models.RepairComment> Comments, bool CanComment)
+
+@if (Model.CanComment)
+{
+    <details class="mt-1">
+        <summary style="cursor:pointer;">
+            <strong>處理留言（@Model.Comments.Count 則）</strong>
+        </summary>
+        <div class="mt-2" style="max-height:300px; overflow-y:auto;">
+            @if (!Model.Comments.Any())
+            {
+                <div class="text-muted">尚無留言</div>
+            }
+            @foreach (var c in Model.Comments)
+            {
+                <div class="border rounded p-2 mt-1">
+                    <strong>@c.Author</strong>
+                    <span class="text-muted">@c.CreatedAt</span>
+                    <div>@c.Content</div>
+                </div>
+            }
+        </div>
+        <form method="post" asp-page-handler="Comment" class="mt-2">
+            <input type="hidden" name="repairId" value="@Model.Repair.Id" />
+            <div class="input-group">
+                <input name="commentContent" class="form-control" placeholder="輸入留言" maxlength="500" />
+                <button type="submit" class="btn btn-outline-primary">留言</button>
+            </div>
+        </form>
+    </details>
+}

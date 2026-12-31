@@ -1,0 +1,89 @@
+@page "{id}"
+@model DetailsModel
+@{
+    ViewData["Title"] = "個案詳情";
+}
+<style>
+    @@media print {
+
+        nav,
+        footer,
+        .btn,
+        form,
+        .no-print {
+            display: none !important;
+        }
+
+        body {
+            background: white !important;
+        }
+
+        .form-card {
+            box-shadow: none !important;
+            border: 1px solid #ccc !important;
+        }
+    }
+</style>
+<div class="form-card">
+    <h1>個案詳情</h1>
+
+    <dl class="row dl-row">
+        <dt class="col-sm-2">編號</dt>
+        <dd class="col-sm-10">@Model.Case?.CaseId</dd>
+        <dt class="col-sm-2">申請人</dt>
+        <dd class="col-sm-10">@Model.Case?.ApplicantName</dd>
+        <dt class="col-sm-2">服務類型</dt>
+        <dd class="col-sm-10">@Model.Case?.ServiceType</dd>
+        <dt class="col-sm-2">狀態</dt>
+        <dd class="col-sm-10">@Model.Case?.Status</dd>
+        <dt class="col-sm-3">建立時間</dt>
+        <dd class="col-sm-9">@Model.Case.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+        <dt class="col-sm-3">更新時間</dt>
+        <dd class="col-sm-9">@Model.Case.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+    </dl>
+</div>
+
+<button type="button" class="btn btn-secondary" onclick="window.print()">列印</button>
+<a asp-page="/Edit" asp-route-id="@Model.Case?.CaseId" class="btn btn-primary">編輯</a>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-page="/Delete" asp-route-id="@Model.Case?.CaseId" class="btn btn-outline-danger">刪除</a>
+}
+<a asp-page="/Index" class="btn btn-outline-secondary">回列表</a>
+<div class="form-card mt-4 no-print">
+    <h5>附件</h5>
+    <form method="post" asp-page-handler="Upload" enctype="multipart/form-data" class="mb-3">
+        <input type="hidden" name="id" value="@Model.Case?.CaseId" />
+        <div class="input-group">
+            <input type="file" name="upload" class="form-control" />
+            <button type="submit" class="btn btn-primary">上傳</button>
+        </div>
+    </form>
+    @if (Model.Attachments.Count == 0)
+    {
+        <p class="text-muted">尚無附件。</p>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var a in Model.Attachments)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="/uploads/@a.StoredName" target="_blank">@a.FileName</a>
+                    <div class="d-flex gap-2 align-items-center">
+                        <span class="text-muted">@a.UploadedAt</span>
+                        <a asp-page-handler="Download" asp-route-id="@Model.Case!.CaseId" asp-route-attachmentId="@a.Id"
+                           class="btn btn-sm btn-outline-primary">下載</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <form method="post" asp-page-handler="DeleteAttachment" asp-route-id="@Model.Case!.CaseId"
+                                  asp-route-attachmentId="@a.Id" onsubmit="return confirm('確定要刪除這個附件嗎？')">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">刪除</button>
+                            </form>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</div>

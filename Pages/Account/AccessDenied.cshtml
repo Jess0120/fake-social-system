@@ -1,0 +1,16 @@
+@page
+@model FakeSocialWebClean.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "無權限";
+}
+
+<h1>無權限</h1>
+<p>這個頁面不是你目前角色能使用的功能。</p>
+@if (User.IsInRole("Engineer"))
+{
+    <a class="btn btn-primary" asp-page="/MyRepairs">回我的報修單</a>
+}
+else
+{
+    <a class="btn btn-primary" asp-page="/Index">回個案列表</a>
+}

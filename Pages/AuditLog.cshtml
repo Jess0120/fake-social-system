@@ -1,0 +1,55 @@
+@page
+@model FakeSocialWebClean.Pages.AuditLogModel
+@{
+    ViewData["Title"] = "稽核紀錄";
+}
+
+<h2>稽核紀錄</h2>
+<p class="text-muted">最近 50 筆個案操作紀錄</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="Operator" value="@Model.Operator" class="form-control" placeholder="操作者" />
+    </div>
+    <div class="col-auto">
+        <select name="Action" class="form-select">
+            <option value="">全部操作</option>
+            <option value="新增" selected="@(Model.Action == "新增")">新增</option>
+            <option value="編輯" selected="@(Model.Action == "編輯")">編輯</option>
+            <option value="刪除" selected="@(Model.Action == "刪除")">刪除</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">搜尋</button>
+        <a asp-page="/AuditLog" class="btn btn-outline-secondary">清除</a>
+        <a asp-page-handler="Export" asp-route-Operator="@Model.Operator" asp-route-Action="@Model.Action"
+           class="btn btn-outline-primary">匯出 CSV</a>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>個案編號</th>
+            <th>操作</th>
+            <th>時間</th>
+            <th>操作者</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var log in Model.Logs)
+        {
+            <tr>
+                <td>@log.CaseId</td>
+                <td>@log.Action</td>
+                <td>@log.CreatedAt</td>
+                <td>@(string.IsNullOrEmpty(log.Operator) ? "舊紀錄未記錄" : log.Operator)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Logs.Count == 0)
+{
+    <p>查無符合條件的紀錄。</p>
+}

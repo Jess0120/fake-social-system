@@ -1,0 +1,542 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&display=swap');
+
+html {
+    font-size: 16px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 70px;
+    background-color: #f5f0e6;
+    background-image: radial-gradient(rgba(140, 120, 80, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #2b2b2b;
+    font-family: "Noto Serif TC", "PMingLiU", serif;
+    overflow-x: hidden;
+}
+
+a { color: #8c2f2f; text-decoration: none; }
+a:hover { color: #b03a2e; text-decoration: underline; }
+
+h1, h2, h3 {
+    font-family: "Noto Serif TC", "PMingLiU", serif;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #1a1a1a;
+}
+
+/* ===== 導覽列 ===== */
+.navbar {
+    background-color: #1f1f1f !important;
+    border-bottom: 3px solid #b03a2e;
+    letter-spacing: 3px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+.navbar-brand {
+    color: #f5f0e6 !important;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 5px;
+}
+.navbar-brand .brand-seal {
+    display: inline-block;
+    background-color: #b03a2e;
+    color: #fff8ee;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    padding: 2px 5px;
+    border-radius: 2px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+.nav-link { color: #e8dfca !important; }
+.nav-link:hover { color: #ffffff !important; }
+
+/* ===== Hero 水墨橫幅（滿版） ===== */
+.hero {
+    background-image: url('/images/ink-hero.jpg');
+    background-size: cover;
+    background-position: center 35%;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -16px;
+    margin-bottom: -64px;
+    border-bottom: 1px solid #c9b896;
+    padding: 84px 20px 110px;
+    text-align: center;
+    position: relative;
+}
+.hero h1 {
+    font-size: 3.4rem;
+    letter-spacing: 18px;
+    text-indent: 18px;
+    color: #141414;
+    text-shadow: 0 1px 0 rgba(255, 252, 245, 0.7);
+    animation: inkFade 1.2s ease both;
+}
+.hero p {
+    letter-spacing: 4px;
+    color: #4a4234;
+    animation: inkFade 1.2s ease 0.25s both;
+}
+.seal {
+    position: absolute;
+    right: 64px;
+    top: 40px;
+    background-color: #b03a2e;
+    color: #fff8ee;
+    writing-mode: vertical-rl;
+    padding: 12px 7px;
+    letter-spacing: 7px;
+    border-radius: 3px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(140, 40, 30, 0.35);
+    animation: stampIn 0.5s ease 0.9s both;
+}
+
+/* ===== 統計卡（壓 hero 下緣） ===== */
+.stats-row {
+    position: relative;
+    z-index: 2;
+    padding: 0 12px;
+}
+.card {
+    background-color: rgba(255, 252, 245, 0.94);
+    border: 1px solid #c9b896;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(60, 45, 20, 0.16);
+}
+.stats-row .card { animation: inkFade 0.9s ease both; }
+.stats-row .col-md-3:nth-child(2) .card { animation-delay: 0.15s; }
+.stats-row .col-md-3:nth-child(3) .card { animation-delay: 0.3s; }
+.stats-row .col-md-3:nth-child(4) .card { animation-delay: 0.45s; }
+.card-title {
+    letter-spacing: 5px;
+    color: #5c4f38;
+    font-weight: 600;
+}
+.display-6 {
+    color: #8c2f2f;
+    font-weight: 700;
+}
+
+/* ===== 表格 ===== */
+.table {
+    background-color: rgba(255, 252, 245, 0.94);
+    border: 1px solid #ddd2bd;
+    box-shadow: 0 4px 16px rgba(60, 45, 20, 0.08);
+}
+.table th {
+    background-color: #232323;
+    color: #f5f0e6;
+    letter-spacing: 3px;
+    border-color: #232323;
+    font-weight: 600;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.table th a { color: #f5f0e6; text-decoration: none; }
+.table th a:hover { color: #e8c9a0; }
+.table td {
+    border-color: #e6dcc4;
+    vertical-align: middle;
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(243, 234, 216, 0.55);
+}
+.table tbody tr { transition: background-color 0.25s ease; }
+.table tbody tr:hover > * { background-color: #f3ead8 !important; }
+
+/* ===== 狀態印章徽章 ===== */
+.badge {
+    background-color: transparent !important;
+    border: 1.5px solid #b03a2e;
+    color: #b03a2e !important;
+    border-radius: 2px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    padding: 4px 9px 4px 12px;
+    display: inline-block;
+}
+
+/* ===== 按鈕 ===== */
+.btn {
+    letter-spacing: 2px;
+    border-radius: 3px;
+    transition: all 0.25s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(60, 45, 20, 0.22);
+}
+.btn-primary {
+    background-color: #8c2f2f;
+    border-color: #8c2f2f;
+}
+.btn-primary:hover { background-color: #b03a2e; border-color: #b03a2e; }
+.btn-success {
+    background-color: #3f5a4c;
+    border-color: #3f5a4c;
+}
+.btn-success:hover { background-color: #4d6d5b; border-color: #4d6d5b; }
+.btn-danger {
+    background-color: #b03a2e;
+    border-color: #b03a2e;
+}
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-danger {
+    border-color: #8c7a5c;
+    color: #5c4f38;
+    background-color: rgba(255, 252, 245, 0.85);
+}
+.btn-outline-primary:hover, .btn-outline-secondary:hover {
+    background-color: #efe6d2;
+    border-color: #8c7a5c;
+    color: #3d3424;
+}
+.btn-outline-danger:hover {
+    background-color: #b03a2e;
+    border-color: #b03a2e;
+    color: #fff8ee;
+}
+
+/* ===== 表單宣紙卡 ===== */
+.form-card {
+    background-color: rgba(255, 252, 245, 0.96);
+    border: 1px solid #c9b896;
+    border-top: 4px solid #8c2f2f;
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(60, 45, 20, 0.14);
+    padding: 36px 40px;
+    max-width: 720px;
+    margin: 32px auto;
+    animation: inkFade 0.8s ease both;
+}
+.form-card h1, .form-card h2 {
+    text-align: center;
+    margin-bottom: 28px;
+}
+.form-label {
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #5c4f38;
+}
+.form-control, .form-select {
+    background-color: #fffdf8;
+    border-color: #c9b896;
+    border-radius: 3px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #8c2f2f;
+    box-shadow: 0 0 0 0.2rem rgba(140, 47, 47, 0.15);
+    background-color: #ffffff;
+}
+.dl-row dt { letter-spacing: 3px; color: #5c4f38; }
+
+/* ===== 分頁 ===== */
+.pagination .page-link {
+    background-color: rgba(255, 252, 245, 0.92);
+    border-color: #c9b896;
+    color: #5c4f38;
+    letter-spacing: 2px;
+}
+.pagination .page-link:hover {
+    background-color: #efe6d2;
+    color: #8c2f2f;
+}
+.pagination .page-item.disabled .page-link {
+    background-color: rgba(245, 240, 230, 0.7);
+    color: #a99a7d;
+}
+
+/* ===== 頁尾 ===== */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    border-top: 1px solid #ddd2bd !important;
+    color: #8c7a5c !important;
+    letter-spacing: 2px;
+    background-color: rgba(255, 252, 245, 0.6);
+}
+
+/* ===== 動畫 ===== */
+@keyframes inkFade {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes stampIn {
+    0% { opacity: 0; transform: scale(1.7) rotate(7deg); }
+    60% { opacity: 1; transform: scale(0.96) rotate(-1deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; letter-spacing: 10px; text-indent: 10px; }
+    .seal { right: 20px; top: 20px; }
+    .form-card { padding: 24px 20px; }
+}
+/* ===== 主題修訂 v2 ===== */
+
+/* 1. 導覽列：變細、半透明墨色、融入 hero，不再搶眼 */
+.navbar {
+    background-color: rgba(38, 36, 34, 0.88) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom: 2px solid rgba(176, 58, 46, 0.85);
+    box-shadow: none;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0 !important;
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+}
+.navbar-brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+}
+.navbar .nav-link {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    opacity: 0.88;
+}
+.navbar .nav-link:hover {
+    opacity: 1;
+}
+.hero {
+    margin-top: 0;
+}
+
+/* 2. 標題：繁體襯線 900、加大字距、墨暈陰影，接近書法感 */
+.hero h1 {
+    font-family: "Noto Serif TC", "PMingLiU", serif;
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    letter-spacing: 0.35em;
+    text-indent: 0.35em;
+    color: #1c1a18;
+    text-shadow:
+        0 1px 0 rgba(255, 252, 245, 0.65),
+        2px 3px 8px rgba(43, 38, 32, 0.28);
+    line-height: 1.25;
+}
+.hero p {
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: #4a443c;
+}
+h1 {
+    font-family: "Noto Serif TC", "PMingLiU", serif;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+}
+
+/* 3. 統計卡：等高、數字置中、頂部朱紅細線、角落小印裝飾 */
+.stats-row .col-md-3 {
+    display: flex;
+}
+.stats-row .card {
+    flex: 1;
+    min-height: 138px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(248, 241, 227, 0.92));
+    border: 1px solid #cbb894;
+    box-shadow: 0 10px 24px rgba(60, 45, 20, 0.16);
+}
+.stats-row .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #b03a2e 18%, #b03a2e 82%, transparent);
+}
+.stats-row .card::after {
+    content: "社";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: rgba(255, 248, 238, 0.92);
+    background-color: rgba(176, 58, 46, 0.82);
+    border-radius: 3px;
+    transform: rotate(-4deg);
+}
+.stats-row .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.15rem 0.75rem 1.3rem;
+}
+.stats-row .card-title {
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.45em;
+    text-indent: 0.45em;
+    color: #6a5c44;
+    font-size: 1rem;
+}
+.stats-row .display-6 {
+    margin: 0;
+    line-height: 1;
+    font-size: 2.7rem;
+    font-weight: 700;
+    color: #8c2f2f;
+}
+
+/* 4. 工具列：按鈕與搜尋排成一列（配合 Index 的 toolbar 包法） */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin: 1.4rem 0 1rem;
+}
+.toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.toolbar-actions .btn {
+    margin-bottom: 0 !important;
+    white-space: nowrap;
+}
+.toolbar-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    flex: 1 1 420px;
+    justify-content: flex-end;
+}
+.toolbar-search .form-control {
+    flex: 1 1 200px;
+    max-width: 320px;
+}
+.toolbar-search .form-select {
+    flex: 0 1 170px;
+    width: auto;
+}
+.toolbar .btn,
+.toolbar .form-control,
+.toolbar .form-select {
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 5. 表格：列高與留白加大、表頭字距、列間分隔柔和 */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 8px 22px rgba(60, 45, 20, 0.10);
+}
+.table th {
+    padding: 0.95rem 1rem;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.table td {
+    padding: 1rem;
+    line-height: 1.7;
+    vertical-align: middle;
+    border-bottom: 1px solid #e3d7bf;
+}
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+.table .badge {
+    padding: 0.32rem 0.65rem;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+}
+.table .btn {
+    white-space: nowrap;
+}
+
+/* 手機版：工具列改直排、統計卡兩欄時仍等高 */
+@media (max-width: 767.98px) {
+    .toolbar-search {
+        justify-content: flex-start;
+        flex-basis: 100%;
+    }
+    .toolbar-search .form-control {
+        max-width: none;
+    }
+    .stats-row .card {
+        min-height: 118px;
+    }
+    .table th,
+    .table td {
+        padding: 0.75rem 0.65rem;
+    }
+}
+
+
+二、Index 排版改法（按鈕＋搜尋排成一列）
+開 Pages/Index.cshtml，找到統計卡下面原本分兩列的兩段：第一段是四顆按鈕（新增個案／匯出 CSV／操作紀錄／登出），第二段是搜尋表單（輸入個案編號／全部狀態／查詢／清除）。
+把這兩段整段換成下面的結構。按鈕和表單欄位本身的內容不要改，只是多包一層 toolbar，並把搜尋表單加上 toolbar-search class：
+<div class="toolbar">
+    <div class="toolbar-actions">
+        <a asp-page="/Create" class="btn btn-success">新增個案</a>
+        <a asp-page="./Index" asp-page-handler="Export" class="btn btn-outline-primary">匯出 CSV</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-page="/Logs" class="btn btn-outline-secondary">操作紀錄</a>
+        }
+        <a asp-page="/Logout" class="btn btn-outline-danger">登出（@User.Identity?.Name）</a>
+    </div>
+
+    <form method="get" class="toolbar-search">
+        <input type="text" name="Keyword" value="@Model.Keyword" class="form-control" placeholder="輸入個案編號" />
+        <select name="StatusFilter" class="form-select">
+            <option value="">全部狀態</option>
+            <option value="待審核" selected='@(Model.StatusFilter == "待審核")'>待審核</option>
+            <option value="審核中" selected='@(Model.StatusFilter == "審核中")'>審核中</option>
+            <option value="已核准" selected='@(Model.StatusFilter == "已核准")'>已核准</option>
+            <option value="已駁回" selected='@(Model.StatusFilter == "已駁回")'>已駁回</option>
+        </select>
+        <button type="submit" class="btn btn-primary">查詢</button>
+        <a asp-page="/Index" class="btn btn-outline-secondary">清除</a>
+    </form>
+</div>
+tbody tr {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+tbody tr.hide {
+    opacity: 0;
+    transform: translateX(12px);
+}
+tbody {
+    transition: opacity 0.18s ease;
+}
+@keyframes rowIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+tbody tr {
+    animation: rowIn 0.9s ease both;
+}
+tbody tr:nth-child(2) { animation-delay: 0.12s; }
+tbody tr:nth-child(3) { animation-delay: 0.24s; }
+tbody tr:nth-child(4) { animation-delay: 0.36s; }
+tbody tr:nth-child(5) { animation-delay: 0.48s; }

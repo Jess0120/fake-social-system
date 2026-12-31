@@ -1,0 +1,37 @@
+@page "{id}"
+@model EditModel
+@{
+    ViewData["Title"] = "編輯個案";
+}
+<div class="form-card">
+<h1>編輯個案 @Model.Input.CaseId</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Input.CaseId" />
+    <div class="mb-3">
+        <label asp-for="Input.ApplicantName" class="form-label">申請人姓名(假資料)</label>
+        <input asp-for="Input.ApplicantName" class="form-control" />
+        <span asp-validation-for="Input.ApplicantName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.ServiceType" class="form-label">服務類型</label>
+        <select asp-for="Input.ServiceType" class="form-select">
+            <option value="生活補助">生活補助</option>
+            <option value="急難救助">急難救助</option>
+            <option value="長照服務">長照服務</option>
+            <option value="兒少服務">兒少服務</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.Status" class="form-label">狀態</label>
+        <select asp-for="Input.Status" class="form-select">
+            <option value="待審核">待審核</option>
+            <option value="審核中">審核中</option>
+            <option value="已核准">已核准</option>
+            <option value="已駁回">已駁回</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">儲存</button>
+    <a asp-page="/Index" class="btn btn-outline-secondary">取消</a>
+</form>
+</div>
