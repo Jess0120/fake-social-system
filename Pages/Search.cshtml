@@ -1,0 +1,102 @@
+@page
+@model FakeSocialWebClean.Pages.SearchModel
+@{
+    ViewData["Title"] = "全站搜尋";
+}
+
+<h1>全站搜尋</h1>
+
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="Keyword" value="@Model.Keyword" class="form-control" placeholder="輸入關鍵字：個案、團體、報修一起搜" />
+        <button type="submit" class="btn btn-primary">搜尋</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.Keyword))
+{
+    @if (Model.CanSeeCasesAndGroups)
+    {
+        <div class="form-card mb-4">
+            <h2>個案（@Model.Cases.Count 筆）</h2>
+            @if (Model.Cases.Count == 0)
+            {
+                <p>查無符合的個案。</p>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr><th>編號</th><th>申請人</th><th>服務類型</th><th>狀態</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var c in Model.Cases)
+                    {
+                        <tr>
+                            <td><a asp-page="/Details" asp-route-id="@c.CaseId">@c.CaseId</a></td>
+                            <td>@c.ApplicantName</td>
+                            <td>@c.ServiceType</td>
+                            <td>@c.Status</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+
+        <div class="form-card mb-4">
+            <h2>團體（@Model.Groups.Count 筆）</h2>
+            @if (Model.Groups.Count == 0)
+            {
+                <p>查無符合的團體。</p>
+            }
+            else
+            {
+                <table class="table">
+                    <thead>
+                        <tr><th>團體名稱</th><th>負責人</th><th>地區</th><th>成員數</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var g in Model.Groups)
+                    {
+                        <tr>
+                            <td>@g.Name</td>
+                            <td>@g.Leader</td>
+                            <td>@g.District</td>
+                            <td>@g.MemberCount</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    }
+
+    <div class="form-card mb-4">
+        <h2>報修（@Model.Repairs.Count 筆）</h2>
+        @if (Model.Repairs.Count == 0)
+        {
+            <p>查無符合的報修。</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr><th>標題</th><th>地點</th><th>地區</th><th>狀態</th><th>優先級</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var r in Model.Repairs)
+                {
+                    <tr>
+                        <td>@r.Title</td>
+                        <td>@r.Location</td>
+                        <td>@r.District</td>
+                        <td>@r.Status</td>
+                        <td>@r.Priority</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+    </div>
+}
