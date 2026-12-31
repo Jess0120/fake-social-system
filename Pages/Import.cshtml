@@ -1,0 +1,41 @@
+@page
+@model FakeSocialWebClean.Pages.ImportModel
+@{
+    ViewData["Title"] = "個案匯入";
+}
+
+<h1>個案匯入 Excel</h1>
+
+<div class="form-card mb-4">
+    <p>Excel 第一列為標題，欄位依序為：<strong>申請人姓名、服務類型、狀態</strong>。</p>
+    <p>狀態可填：待審核、審核中、已核准、已駁回；空白自動設為待審核。錯誤的列會跳過並列出原因，正確的列照常匯入。</p>
+    <p>
+        <a asp-page="/Import" asp-page-handler="Template" class="btn btn-secondary">下載匯入範本</a>
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <input type="file" asp-for="UploadFile" accept=".xlsx" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">開始匯入</button>
+        <a asp-page="/Index" class="btn btn-secondary">回個案列表</a>
+    </form>
+</div>
+
+@if (Model.HasResult)
+{
+    <div class="form-card">
+        <h2>匯入結果</h2>
+        <p>成功匯入 <strong>@Model.SuccessCount</strong> 筆。</p>
+        @if (Model.Errors.Count > 0)
+        {
+            <p>以下列未匯入：</p>
+            <ul>
+            @foreach (var error in Model.Errors)
+            {
+                <li>@error</li>
+            }
+            </ul>
+        }
+    </div>
+}

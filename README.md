@@ -10,6 +10,7 @@
 - Cookie Authentication + Role-based Authorization
 - Bootstrap + 自訂水墨卷軸主題
 - 密碼以 SHA256 + Salt 雜湊儲存，不存明碼
+- ClosedXML（Excel 匯入）
 
 ## 角色與權限
 
@@ -36,6 +37,7 @@
 - 關鍵字搜尋、狀態篩選、排序、分頁
 - 統計圖表與動畫
 - CSV 匯出（UTF-8 BOM，Excel 開啟不亂碼）
+- Excel 批次匯入：範本下載、逐列驗證，錯誤列跳過並報告列號與原因，正確列照常匯入
 - 附件上傳 / 預覽 / 下載 / 刪除；上傳限制副檔名白名單（pdf、jpg、jpeg、png、docx、xlsx）與單檔 10MB 上限
 - 個案詳情列印版：列印時自動隱藏導覽列、按鈕與附件區
 
