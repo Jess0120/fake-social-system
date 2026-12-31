@@ -32,3 +32,4 @@ dotnet run
 | --- | --- | --- |
 | GET | `/api/cases` | 全部個案 JSON |
 | GET | `/api/cases/{id}` | 單一個案 JSON，查無回傳 404 |
+| POST | `/api/cases` | 新增個案（JSON：applicantName、serviceType），成功回傳 201，空白回傳 400 |
